@@ -41,11 +41,16 @@ struct TensorSpec
 
 struct Tensor : public TensorSpec
 {
-  std::vector<uint8_t> * p_vec;
-  Tensor() : p_vec(nullptr) {}
+  // Keep the legacy vector pointer for existing users, while also supporting
+  // contiguous message buffers such as rosidl::Buffer in newer ROS releases.
+  std::vector<uint8_t> * p_vec{ nullptr };
+  const uint8_t * p_buffer{ nullptr };
+  Tensor() = default;
 
   Tensor(const TensorSpec & spec, std::vector<uint8_t> * data_ptr)
-    : TensorSpec(spec), p_vec(data_ptr)
+    : TensorSpec(spec),
+      p_vec(data_ptr),
+      p_buffer(data_ptr ? data_ptr->data() : nullptr)
   {
   }
 
@@ -53,8 +58,24 @@ struct Tensor : public TensorSpec
       TensorDataType dtype,
       const std::vector<uint32_t> & shape,
       std::vector<uint8_t> * data_ptr)
-    : TensorSpec{ name, dtype, shape }, p_vec(data_ptr)
+    : TensorSpec{ name, dtype, shape },
+      p_vec(data_ptr),
+      p_buffer(data_ptr ? data_ptr->data() : nullptr)
   {
+  }
+
+  template<typename Buffer>
+  Tensor(const std::string & name,
+      TensorDataType dtype,
+      const std::vector<uint32_t> & shape,
+      Buffer * data_ptr)
+    : TensorSpec{ name, dtype, shape }, p_buffer(data_ptr ? data_ptr->data() : nullptr)
+  {
+  }
+
+  const uint8_t * data() const
+  {
+    return p_vec ? p_vec->data() : p_buffer;
   }
 };
 

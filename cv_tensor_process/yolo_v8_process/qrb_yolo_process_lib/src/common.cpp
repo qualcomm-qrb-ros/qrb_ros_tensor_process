@@ -144,8 +144,8 @@ void non_maximum_suppression(const std::vector<Tensor> & tensors,
   bboxes.reserve(NMS_RESERVE_CNT);
   scores.reserve(NMS_RESERVE_CNT);
 
-  float(*ptr_bbox)[4] = reinterpret_cast<float(*)[4]>(tensor_bbox.p_vec->data());
-  float * ptr_score = reinterpret_cast<float *>(tensor_score.p_vec->data());
+  float(*ptr_bbox)[4] = reinterpret_cast<float(*)[4]>(tensor_bbox.p_data);
+  float * ptr_score = reinterpret_cast<float *>(tensor_score.p_data);
 
   for (uint32_t i = 0; i < tensor_bbox.shape[1]; ++i) {
     if (ptr_score[i] < score_thres) {

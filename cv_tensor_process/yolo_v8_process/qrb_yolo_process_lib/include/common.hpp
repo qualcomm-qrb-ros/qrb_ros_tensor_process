@@ -41,16 +41,16 @@ struct TensorSpec
 
 struct Tensor : public TensorSpec
 {
-  const uint8_t * p_data;
+  uint8_t * p_data;
   Tensor() : p_data(nullptr) {}
 
-  Tensor(const TensorSpec & spec, const uint8_t * data_ptr) : TensorSpec(spec), p_data(data_ptr) {}
+  Tensor(const TensorSpec & spec, const uint8_t * data_ptr) : TensorSpec(spec), p_data(const_cast<uint8_t *>(data_ptr)) {}
 
   Tensor(const std::string & name,
       TensorDataType dtype,
       const std::vector<uint32_t> & shape,
       const uint8_t * data_ptr)
-    : TensorSpec{ name, dtype, shape }, p_data(data_ptr)
+    : TensorSpec{ name, dtype, shape }, p_data(const_cast<uint8_t *>(data_ptr))
   {
   }
 };

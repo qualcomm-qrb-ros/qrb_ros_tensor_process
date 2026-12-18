@@ -42,8 +42,8 @@ YoloSegOverlayNode::YoloSegOverlayNode(const rclcpp::NodeOptions & options)
                                 std::to_string(mask_width_) + "," + std::to_string(mask_height_));
   }
 
-  img_sub_.subscribe(this, "resized_image");
-  yolo_seg_sub_.subscribe(this, "yolo_segment_result");
+  img_sub_.subscribe(this, "resized_image", rclcpp::QoS(10));
+  yolo_seg_sub_.subscribe(this, "yolo_segment_result", rclcpp::QoS(10));
   pub_ = create_publisher<sensor_msgs::msg::Image>("yolo_segment_overlay", 10);
 
   exact_sync_.reset(new ExactSync(ExactPolicy(10), img_sub_, yolo_seg_sub_));

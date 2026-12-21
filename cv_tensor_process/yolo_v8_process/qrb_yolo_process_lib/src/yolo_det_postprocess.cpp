@@ -62,9 +62,9 @@ void YoloDetPostProcessor::process(const std::vector<Tensor> & tensors,
   const int idx_scores = get_tensor_idx(tensors, "scores");
   const int idx_class = get_tensor_idx(tensors, "class_idx");
 
-  const float(*const ptr_bbox)[4] = reinterpret_cast<float(*)[4]>(tensors[idx_boxes].p_vec->data());
-  const float * const ptr_score = reinterpret_cast<float *>(tensors[idx_scores].p_vec->data());
-  const uint8_t * const ptr_label = reinterpret_cast<uint8_t *>(tensors[idx_class].p_vec->data());
+  const float(*const ptr_bbox)[4] = reinterpret_cast<const float(*)[4]>(tensors[idx_boxes].data());
+  const float * const ptr_score = reinterpret_cast<const float *>(tensors[idx_scores].data());
+  const uint8_t * const ptr_label = tensors[idx_class].data();
 
   for (auto & idx : indices) {
     float score = ptr_score[idx];

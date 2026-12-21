@@ -147,11 +147,11 @@ void YoloSegPostProcessor::process(const std::vector<Tensor> & tensors,
   const int idx_class = get_tensor_idx(tensors, "class_idx");
   const int idx_protos = get_tensor_idx(tensors, "mask_protos");
 
-  const float(*const ptr_bbox)[4] = reinterpret_cast<float(*)[4]>(tensors[idx_boxes].p_vec->data());
-  const float * const ptr_score = reinterpret_cast<float *>(tensors[idx_scores].p_vec->data());
-  const float * const ptr_mask = reinterpret_cast<float *>(tensors[idx_masks].p_vec->data());
-  const float * const ptr_label = reinterpret_cast<float *>(tensors[idx_class].p_vec->data());
-  const float * const ptr_proto_mask = reinterpret_cast<float *>(tensors[idx_protos].p_vec->data());
+  const float(*const ptr_bbox)[4] = reinterpret_cast<float(*)[4]>(tensors[idx_boxes].p_data);
+  const float * const ptr_score = reinterpret_cast<float *>(tensors[idx_scores].p_data);
+  const float * const ptr_mask = reinterpret_cast<float *>(tensors[idx_masks].p_data);
+  const float * const ptr_label = reinterpret_cast<float *>(tensors[idx_class].p_data);
+  const float * const ptr_proto_mask = reinterpret_cast<float *>(tensors[idx_protos].p_data);
 
   // fixed value required by model
   const std::vector<int> input_shape = { 640, 640 };

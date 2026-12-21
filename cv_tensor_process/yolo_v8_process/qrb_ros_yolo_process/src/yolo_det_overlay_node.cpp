@@ -32,8 +32,8 @@ YoloDetOverlayNode::YoloDetOverlayNode(const rclcpp::NodeOptions & options)
         std::to_string(resize_height_));
   }
 
-  img_sub_.subscribe(this, "resized_image");
-  yolo_det_sub_.subscribe(this, "yolo_detect_result");
+  img_sub_.subscribe(this, "resized_image", rclcpp::QoS(10));
+  yolo_det_sub_.subscribe(this, "yolo_detect_result", rclcpp::QoS(10));
   pub_ = create_publisher<sensor_msgs::msg::Image>("yolo_detect_overlay", 10);
 
   exact_sync_.reset(new ExactSync(ExactPolicy(10), img_sub_, yolo_det_sub_));

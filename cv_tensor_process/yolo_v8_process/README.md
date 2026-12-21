@@ -5,7 +5,7 @@
   <p>ROS2 package for YOLOv8 detection and segmentation post-processing and visualization</p>
   
   <a href="https://ubuntu.com/download/qualcomm-iot" target="_blank"><img src="https://img.shields.io/badge/Qualcomm%20Ubuntu-E95420?style=for-the-badge&logo=ubuntu&logoColor=white" alt="Qualcomm Ubuntu"></a>
-  <a href="https://docs.ros.org/en/jazzy/" target="_blank"><img src="https://img.shields.io/badge/ROS%20Jazzy-1c428a?style=for-the-badge&logo=ros&logoColor=white" alt="Jazzy"></a>
+  <a href="https://docs.ros.org/en/lyrical/" target="_blank"><img src="https://img.shields.io/badge/ROS%20Lyrical-1c428a?style=for-the-badge&logo=ros&logoColor=white" alt="Lyrical"></a>
   
 </div>
 
@@ -248,8 +248,8 @@ The architecture diagram above illustrates all functional blocks in a complete Y
 ## ✨ Installation
 
 > [!IMPORTANT]
-> **PREREQUISITES**: The following steps need to be run on **Qualcomm Ubuntu** and **ROS Jazzy**.<br>
-> Reference [Install Ubuntu on Qualcomm IoT Platforms](https://ubuntu.com/download/qualcomm-iot) and [Install ROS Jazzy](https://docs.ros.org/en/jazzy/index.html) to setup environment. <br>
+> **PREREQUISITES**: The following steps need to be run on **Qualcomm Ubuntu** and **ROS Lyrical**.<br>
+> Reference [Install Ubuntu on Qualcomm IoT Platforms](https://ubuntu.com/download/qualcomm-iot) and [Install ROS Lyrical](https://docs.ros.org/en/lyrical/Get-Started/Installation/Ubuntu-Install-Debs.html) to setup environment. <br>
 > For Qualcomm Linux, please check out the [Qualcomm Intelligent Robotics Product SDK](https://docs.qualcomm.com/bundle/publicresource/topics/80-70018-265/introduction_1.html?vproduct=1601111740013072&version=1.4&facet=Qualcomm%20Intelligent%20Robotics%20Product%20(QIRP)%20SDK) documents.
 
 1. Add Qualcomm IOT PPA for Ubuntu:
@@ -260,8 +260,12 @@ sudo apt update
 ```
 
 2. Install Debian packages:
+
+> [!NOTE]
+> ROS Lyrical packages have not yet been published to the Qualcomm PPA. The command below will be available once packages are released. In the meantime, please [build from source](#-build-ros2-package-from-source).
+
 ```bash
-sudo apt install ros-jazzy-qrb-ros-yolo-process
+sudo apt install ros-lyrical-qrb-ros-yolo-process
 ```
 
 ## 🚀 Usage
@@ -333,12 +337,12 @@ Install dependencies:
 sudo add-apt-repository ppa:ubuntu-qcom-iot/qcom-ppa
 sudo add-apt-repository ppa:ubuntu-qcom-iot/qirp
 sudo apt update
-sudo apt install -y libopencv-dev libyaml-dev ros-jazzy-qrb-ros-tensor-list-msgs ros-jazzy-qrb-ros-vision-msgs
+sudo apt install -y libopencv-dev libyaml-dev ros-lyrical-qrb-ros-tensor-list-msgs ros-lyrical-qrb-ros-vision-msgs
 ```
 
 Download the source code and build with colcon:
 ```bash
-source /opt/ros/jazzy/setup.bash
+source /opt/ros/lyrical/setup.bash
 mkdir -p ~/ros-ws/src
 cd ~/ros-ws/src
 
